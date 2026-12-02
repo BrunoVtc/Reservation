@@ -8,6 +8,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Réservez votre chauffeur privé à Toulouse et dans le Lauragais. Prix ferme annoncé avant la course.">
 <title>Bruno VTC – Réserver</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bruno VTC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -781,6 +786,7 @@ $("tarifs2").innerHTML = [[CFG.nuit.label, CFG.nuit.coef], [CFG.dimFerie.label, 
   .map(r => `<div class="tcard hl"><small>${esc(r[0])}</small><b>+${Math.round((r[1] - 1) * 100)} %</b></div>`).join("")
   + CFG.options.map(o => `<div class="tcard"><small>${esc(o.label)}</small><b>${o.prix ? eur(o.prix) : "Offert"}</b></div>`).join("");
 
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 if (map) { setTimeout(() => map.invalidateSize(), 200); window.addEventListener("resize", () => map.invalidateSize()); }
 }
 </script>
